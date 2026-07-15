@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Model Village Restaurant 469 — Order Online</title>
+<meta name="description" content="Model Village Restaurant 469 — pizza, burgers, shawarma, wings, deals & more. Order online for delivery." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- TOP INFO BAR -->
+<div class="top-bar">
+  <div class="container">
+    <span>Open Daily · <strong id="hours-text"></strong></span>
+    <span>Model Village · Delivery &amp; Pickup</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <div class="brand">
+      <div class="brand-mark">469</div>
+      <div class="brand-text">
+        Model Village Restaurant
+        <span>ROLLS · PIZZA · GRILL · SHAWARMA</span>
+      </div>
+    </div>
+    <button class="cart-btn" id="cart-open-btn">
+      🛒 Cart <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- CATEGORY NAV -->
+<nav class="category-nav" id="category-nav">
+  <div class="container" id="category-nav-inner"></div>
+</nav>
+
+<main>
+  <!-- ============ HOME / MENU VIEW ============ -->
+  <section class="view active" id="view-home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">469 · Model Village · Since the first sizzle</div>
+        <h1>Fired up daily.<br />Delivered <em>hot</em>, on time.</h1>
+        <p class="hero-sub">
+          Wood-fired pizza, char-grilled burgers, hand-rolled shawarma and combo deals built for sharing.
+          Order online — no calling, no waiting on hold.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="hero-order-btn">Start an order</button>
+          <a class="btn btn-ghost" href="#deals">See today's deals</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" id="menu-sections"></div>
+
+    <section class="menu-section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <h2>All Time Deals</h2>
+          <span class="count" id="deals-count"></span>
+        </div>
+        <div class="product-grid" id="deals-grid"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ CHECKOUT VIEW ============ -->
+  <section class="view" id="view-checkout">
+    <div class="container">
+      <div class="section-head">
+        <h2>Checkout</h2>
+      </div>
+      <div class="checkout-grid">
+        <div class="panel">
+          <h2>Delivery details</h2>
+          <form id="checkout-form" novalidate>
+            <div class="field" id="field-name">
+              <label for="cust-name">Full name</label>
+              <input type="text" id="cust-name" placeholder="e.g. Ahmed Raza" autocomplete="name" />
+              <div class="field-error">Please enter your full name.</div>
+            </div>
+            <div class="field" id="field-phone">
+              <label for="cust-phone">Active phone number</label>
+              <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" autocomplete="tel" />
+              <div class="field-error">Please enter a valid phone number.</div>
+            </div>
+            <div class="field" id="field-address">
+              <label for="cust-address">Complete delivery address</label>
+              <textarea id="cust-address" placeholder="House #, street, area, nearest landmark"></textarea>
+              <div class="field-error">Please enter your delivery address.</div>
+            </div>
+            <div class="field">
+              <label for="cust-notes">Order notes (optional)</label>
+              <textarea id="cust-notes" placeholder="Less spicy, extra napkins, call on arrival…"></textarea>
+            </div>
+            <div class="field">
+              <label>Payment method</label>
+              <div class="pay-options">
+                <button type="button" class="pay-option selected" data-method="COD">
+                  <div class="t">Cash on Delivery</div>
+                  <div class="d">Pay when your order arrives</div>
+                </button>
+                <button type="button" class="pay-option" data-method="WALLET">
+                  <div class="t">Digital Wallet / Card</div>
+                  <div class="d">Mock payment for demo</div>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Order summary</h2>
+          <div id="checkout-summary-lines"></div>
+          <hr class="ticket-divider" />
+          <div class="summary-row"><span>Subtotal</span><span class="val" id="co-subtotal">Rs. 0</span></div>
+          <div class="summary-row"><span>GST / Tax (16%)</span><span class="val" id="co-tax">Rs. 0</span></div>
+          <div class="summary-row"><span>Delivery charge</span><span class="val" id="co-delivery">Rs. 0</span></div>
+          <div class="summary-row total"><span>Grand total</span><span class="val" id="co-total">Rs. 0</span></div>
+          <button class="btn btn-primary btn-block" style="margin-top:18px" id="place-order-btn">Place order</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px" id="back-to-menu-btn">← Back to menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER TRACKING VIEW ============ -->
+  <section class="view" id="view-tracking">
+    <div class="container">
+      <div class="ticket">
+        <div class="ticket-head">
+          <div class="eyebrow">Order confirmed</div>
+          <h2>Thanks, we're on it 🔥</h2>
+          <div class="order-id" id="track-order-id"></div>
+        </div>
+
+        <div class="stepper-track">
+          <div class="rail"></div>
+          <div class="rail-fill" id="rail-fill"></div>
+          <div class="step" data-stage="PLACED">
+            <div class="step-dot">1</div>
+            <div class="step-label">Order Placed</div>
+          </div>
+          <div class="step" data-stage="PREPARING">
+            <div class="step-dot">2</div>
+            <div class="step-label">Food Being Prepared</div>
+          </div>
+          <div class="step" data-stage="OUT_FOR_DELIVERY">
+            <div class="step-dot">3</div>
+            <div class="step-label">Out for Delivery</div>
+          </div>
+          <div class="step" data-stage="DELIVERED">
+            <div class="step-dot">4</div>
+            <div class="step-label">Delivered</div>
+          </div>
+        </div>
+
+        <hr class="ticket-divider" />
+
+        <div class="ticket-list" id="track-items"></div>
+
+        <hr class="ticket-divider" />
+
+        <div class="ticket-list">
+          <div class="row"><span class="n">Subtotal</span><span class="v" id="tk-subtotal"></span></div>
+          <div class="row"><span class="n">Tax</span><span class="v" id="tk-tax"></span></div>
+          <div class="row"><span class="n">Delivery</span><span class="v" id="tk-delivery"></span></div>
+          <div class="row"><span class="n" style="font-family:var(--font-display);color:var(--cream)">Total</span><span class="v" id="tk-total" style="color:var(--brass-light)"></span></div>
+        </div>
+
+        <div class="support-card">
+          <div>
+            <div class="t">Need help with this order?</div>
+            <div class="d" id="track-address"></div>
+          </div>
+          <a class="btn btn-ghost" id="track-call-btn" href="#">Call restaurant</a>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:24px">
+        <button class="btn btn-ghost" id="new-order-btn">Start a new order</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    Model Village Restaurant 469 · Open 11 AM – 2 AM daily · Model Village, Pakistan
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTONS -->
+<div class="floating-calls" id="floating-calls"></div>
+
+<!-- ITEM CUSTOMIZE MODAL -->
+<div class="overlay" id="item-overlay">
+  <div class="modal" id="item-modal"></div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="drawer-header">
+    <h3>Your cart</h3>
+    <button class="modal-close" id="cart-close-btn">✕</button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-footer" id="cart-footer"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/menu-data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
